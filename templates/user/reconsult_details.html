@@ -1,0 +1,164 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+.custom-container {
+    padding: 20px;
+}
+
+.page-header h2 {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* TABLE */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.custom-table th {
+    background: #f4f6f9;
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.custom-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.custom-table tr:hover {
+    background: #fafafa;
+}
+
+/* LINKS */
+.custom-table a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+.custom-table a:hover {
+    text-decoration: underline;
+}
+
+/* FORM ELEMENTS */
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 6px;
+    font-size: 13px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-success {
+    background: #198754;
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn-sm {
+    font-size: 12px;
+}
+</style>
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>Re-Consultation Details</h2>
+    </div>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Re-Consult Date</th>
+                <th>Doctor Note</th>
+                <th>User Document</th>
+                <th>User Note</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>{{ reconsult.date }}</td>
+                <td>{{ reconsult.note }}</td>
+
+                <td>
+                    {% if reconsult.document_from_user %}
+                        <a href="{{ reconsult.document_from_user.url }}" target="_blank">
+                            View File
+                        </a>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+                <td>
+                    {{ reconsult.note_from_user|default:"—" }}
+                </td>
+
+                <td>
+                    {% if not reconsult.document_from_user %}
+                    <form method="post"
+                          action="{% url 'upload_reconsult_response' %}"
+                          enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="reconsult_id"
+                               value="{{ reconsult.id }}">
+
+                        <input type="file" name="document"><br><br>
+
+                        <textarea name="note"
+                                  rows="3"
+                                  placeholder="Optional note"></textarea><br><br>
+
+                        <button type="submit" class="btn btn-success btn-sm">
+                            Submit
+                        </button>
+                    </form>
+                    {% else %}
+                        Submitted
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a href="{% url 'view_appointment_user' %}"
+       class="btn btn-secondary btn-sm">
+        ← Back to Appointments
+    </a>
+
+</div>
+
+{% endblock %}

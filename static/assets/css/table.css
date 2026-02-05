@@ -1,0 +1,156 @@
+/* ===============================
+   Container
+================================ */
+.custom-container {
+    padding: 20px;
+    background: #ffffff;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* ===============================
+   Header
+================================ */
+.page-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #222;
+}
+
+.page-header p {
+    margin: 4px 0 16px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* ===============================
+   Table Wrapper
+================================ */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* ===============================
+   Table
+================================ */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Table Head */
+.custom-table thead {
+    background-color: #f2f4f7;
+}
+
+.custom-table th {
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+}
+
+/* Table Body */
+.custom-table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    color: #333;
+}
+
+.custom-table td.bold {
+    font-weight: 600;
+}
+
+/* ===============================
+   Links
+================================ */
+.custom-table a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ===============================
+   Buttons
+================================ */
+.btn-approve,
+.btn-reject,
+.btn-primary-custom,
+.btn-warning-custom {
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    margin: 2px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+/* Green – Approve */
+.btn-approve {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+.btn-approve:hover {
+    background-color: #256428;
+}
+
+/* Red – Reject */
+.btn-reject {
+    background-color: #c62828;
+    color: #ffffff;
+}
+
+.btn-reject:hover {
+    background-color: #a71d1d;
+}
+
+/* Blue – Primary / View */
+.btn-primary-custom {
+    background-color: #1976d2;
+    color: #ffffff;
+}
+
+.btn-primary-custom:hover {
+    background-color: #125aa0;
+}
+
+/* Yellow – Warning / Pending */
+.btn-warning-custom {
+    background-color: #f9a825;
+    color: #000000;
+}
+
+.btn-warning-custom:hover {
+    background-color: #e68900;
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+    .custom-table {
+        font-size: 13px;
+    }
+
+    .btn-approve,
+    .btn-reject,
+    .btn-primary-custom,
+    .btn-warning-custom {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+.doc-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}

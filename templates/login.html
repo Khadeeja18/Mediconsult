@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/form.css' %}">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        
+        <!-- Header -->
+        <div class="auth-header">
+            <h4>Welcome Back</h4>
+            <p>Sign in to continue</p>
+        </div>
+
+        <!-- Form -->
+        <form method="POST" action="#">
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="form-floating mb-3">
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    id="username"
+                    placeholder="Username"
+                    required
+                >
+                <label for="username">Username</label>
+            </div>
+
+            <!-- Password -->
+            <div class="form-floating mb-3">
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+                <label for="password">Password</label>
+            </div>
+
+            <!-- Forgot -->
+            <div class="text-end mb-3">
+                <a href="#" class="auth-link">Forgot password?</a>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                Sign In
+            </button>
+        </form>
+
+        <!-- Footer -->
+        <div class="auth-footer">
+            <span>Don’t have an account?</span>
+            <a href="{% url 'signup' %}" class="auth-link fw-semibold">User Register</a>
+            or
+            <a href="{% url 'hospital_signup' %}" class="auth-link fw-semibold">Hospital Register</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

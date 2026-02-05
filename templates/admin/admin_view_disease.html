@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>View Diseases</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Name</th>
+                    <th>Symptoms</th>
+                    <th>Precaution</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in diseases %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.name}}</td>
+                    <td>{{i.symptoms}}</td>
+                    <td>{{i.precaution}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

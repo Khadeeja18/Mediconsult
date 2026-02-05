@@ -1,0 +1,45 @@
+{% extends "doctor/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>View Feedbacks</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>User details</th>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Feedback</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in Feedback %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.user.first_name}}<br>
+                        {{i.user.user.email}}<br>
+                        {{i.user.phone_number}}<br>
+                        {{i.user.address}}
+
+                    </td>
+                    <td>{{i.created_at|date:"d/m/Y"}}</td>
+                    <td>{{i.title}}</td>
+                    <td>{{i.feedback_text}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

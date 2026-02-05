@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/form.css' %}">
+
+<div class="auth-wrapper">
+    <div class="auth-card auth-card-wide">
+
+        <!-- Header -->
+        <div class="auth-header">
+            <h4>Hospital Registration</h4>
+            <p>Register your hospital to get started</p>
+        </div>
+
+        <!-- IMPORTANT: file upload needs enctype -->
+        <form method="POST" action="" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Hospital Name -->
+            <div class="form-floating mb-3">
+                <input type="text" name="hospital_name" class="form-control"
+                       id="hospital_name" placeholder="Hospital Name" required>
+                <label for="hospital_name">Hospital Name</label>
+            </div>
+            <!-- Email -->
+            <div class="form-floating mb-3">
+                <input type="email" name="email" class="form-control"
+                       id="email" placeholder="Email" required>
+                <label for="email">Official Email Address</label>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-floating mb-3">
+                <input type="text" name="phone" class="form-control"
+                       id="phone" placeholder="Phone Number" required>
+                <label for="phone">Contact Phone Number</label>
+            </div>
+
+            <!-- Address -->
+            <div class="form-floating mb-3">
+                <textarea name="address" class="form-control"
+                          id="address" placeholder="Address"
+                          style="height: 90px" required></textarea>
+                <label for="address">Hospital Address</label>
+            </div>
+
+            <!-- Location -->
+            <div class="form-floating mb-3">
+                <input type="text" name="location" class="form-control"
+                       id="location" placeholder="Location" required>
+                <label for="location">Location / Area</label>
+            </div>
+
+            <!-- ID Proof Upload -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Hospital ID Proof</label>
+                <input type="file" name="id_proof" class="form-control" required>
+            </div>
+
+            <!-- License Upload -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Hospital License</label>
+                <input type="file" name="license_document" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Hospital Image</label>
+                <input type="file" name="image" class="form-control" required>
+            </div>
+
+            <!-- Username -->
+            <div class="form-floating mb-3">
+                <input type="text" name="username" class="form-control"
+                       id="username" placeholder="Username" required>
+                <label for="username">Admin Username</label>
+            </div>
+
+            <!-- Password -->
+            <div class="form-floating mb-3">
+                <input type="password" name="password" class="form-control"
+                       id="password" placeholder="Password" required>
+                <label for="password">Password</label>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-floating mb-3">
+                <input type="password" name="confirm_password" class="form-control"
+                       id="confirm_password" placeholder="Confirm Password" required>
+                <label for="confirm_password">Confirm Password</label>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100">
+                Register Hospital
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="auth-footer">
+            <span>Already registered?</span>
+            <a href="{% url 'login' %}" class="auth-link fw-semibold">Sign in</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

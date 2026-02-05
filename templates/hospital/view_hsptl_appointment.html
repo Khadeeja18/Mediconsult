@@ -1,0 +1,188 @@
+{% extends "hospital/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+/* ===== PAGE ===== */
+.custom-container {
+    padding: 25px 40px;
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-header h2 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.page-header p {
+    margin: 0;
+    color: #555;
+}
+
+/* ===== FILTER ===== */
+.filter-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.filter-box {
+    width: 320px;
+}
+
+.filter-box label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.filter-box select {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    background: #fff;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table thead {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.custom-table th,
+.custom-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.custom-table tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ===== STATUS ===== */
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status.visited {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ===== EMPTY ===== */
+.text-center {
+    text-align: center;
+    padding: 20px;
+}
+.status.booked {
+    background: #cce5ff;
+    color: #004085;
+}
+
+</style>
+
+<div class="custom-container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="page-header">
+        <div>
+            <h2>View Appointments</h2>
+            <p>Total Appointments: {{ Appointments|length }}</p>
+        </div>
+    </div>
+
+    <!-- ===== FILTER ===== -->
+    <div class="filter-row">
+        <div class="filter-box">
+            <label>Filter by Doctor</label>
+            <form method="GET">
+                <select name="doctor_id" onchange="this.form.submit()">
+                    <option value="">All Doctors</option>
+                    {% for d in doctors %}
+                    <option value="{{ d.id }}"
+                        {% if selected_doctor == d.id|stringformat:"s" %}selected{% endif %}>
+                        Dr. {{ d.user.first_name }} ({{ d.specialization }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== TABLE ===== -->
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Patient Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in Appointments %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td><strong>{{ i.name }}</strong></td>
+                    <td>{{ i.email }}</td>
+                    <td>{{ i.phone_number }}</td>
+                    <td>{{ i.address }}</td>
+                    <td>{{ i.date }}</td>
+                    <td>
+                        <span class="status {{ i.status|lower }}">
+                            {{ i.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No appointments found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

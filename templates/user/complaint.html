@@ -1,0 +1,97 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/form.css' %}">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <!-- Header -->
+        <div class="auth-header">
+            <h4>Add Complaints</h4>
+        </div>
+
+        <form method="POST" action="#">
+            {% csrf_token %}
+            <input type="hidden" name="appointment_id" value="{{ appointment_id }}">
+            <!-- Subject -->
+            <div class="form-floating mb-3">
+                <input
+                    type="text"
+                    name="subject"
+                    class="form-control"
+                    id="subject"
+                    placeholder="subject"
+                    required
+                >
+                <label for="subject">Subject</label>
+            </div>
+
+
+            <!-- Complaint -->
+            <div class="form-floating mb-3">
+                <textarea
+                    name="complaint"
+                    class="form-control"
+                    id="complaint"
+                    placeholder="Complaint"
+                    style="height: 80px"
+                    required
+                ></textarea>
+                <label for="complaint">Complaint</label>
+            </div>
+
+           
+
+            <!-- Signup Button -->
+            <button type="submit" class="btn btn-success w-100">
+                Submit Complaint
+            </button>
+
+        </form>
+
+
+    </div>
+</div>
+
+ <link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>Complaint History</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>User Details</th>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Complaint</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in complaint %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.user.first_name}}</td>
+                    <td>{{i.created_at|date:"d/m/Y"}}</td>
+                    <td>{{i.subject}}</td>
+                    <td>{{i.complaint}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<br><br><br><br>
+
+{% endblock content %}

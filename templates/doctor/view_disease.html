@@ -1,0 +1,43 @@
+{% extends "doctor/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>View all Diseases</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Name</th>
+                    <th>Symptoms</th>
+                    <th>Precaution</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in diseases %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.name}}</td>
+                    <td>{{i.symptoms}}</td>
+                    <td>{{i.precaution}}</td>
+                    <td>
+                        <a href ="{% url 'edit_diesease' %}?id={{i.id}}"  class="btn-approve text-white" style="width: 140px; display: inline-block;">Edit</a><br>
+                        <a href = "{% url 'remove_disease' %}?id={{i.id}}" class="btn-reject text-white" style="width: 140px; display: inline-block;">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>View all Users</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in users %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.first_name}}</td>
+                    <td>{{i.user.email}}</td>
+                    <td>{{i.phone_number}}</td>
+                    <td>{{i.address}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

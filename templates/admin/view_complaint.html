@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+
+ <link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>Complaints</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>User Details</th>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Complaint</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in complaints %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.user.first_name}}
+                        <br>
+                        {{i.user.user.email}}   <br>
+                        {{i.user.phone_number}}
+                    </td>
+                    <td>{{i.created_at|date:"d/m/Y"}}</td>
+                    <td>{{i.subject}}</td>
+                    <td>{{i.complaint}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<br><br><br><br>
+
+{% endblock content %}

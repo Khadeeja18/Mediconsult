@@ -1,0 +1,173 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>Hospital Verification Panel</h2>
+        <p>Review submitted hospital details and verify documents</p>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Hospital Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Location</th>
+                    <th>ID Proof</th>
+                    <th>License</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in hospitals %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.first_name}}</td>
+                    <td>{{i.user.email}}</td>
+                    <td>{{i.phone_number}}</td>
+                    <td>{{i.address}}</td>
+                    <td>{{i.location}}</td>
+                    <td>
+                        <img src="{{ i.id_proof.url }}" 
+                            class="doc-thumb"
+                            onclick="window.open('{{ i.id_proof.url }}', '_blank')">
+                    </td>
+
+                    <td>
+                        <img src="{{ i.license_document.url }}" 
+                            class="doc-thumb"
+                            onclick="window.open('{{ i.license_document.url }}', '_blank')">
+                    </td>
+
+                    <td>
+                        <a href = "{% url 'approve_hospital' %}?id={{i.user_id}}" class="btn-approve text-white" >Approve</a>
+                        <a href = "{% url 'reject_hospital' %}?id={{i.user_id}}" class="btn-reject text-white">Reject</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<br><br><br><br>
+<link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>Approved Hospitals</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Hospital Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Location</th>
+                    <th>ID Proof</th>
+                    <th>License</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in approved_hsptl %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.first_name}}</td>
+                    <td>{{i.user.email}}</td>
+                    <td>{{i.phone_number}}</td>
+                    <td>{{i.address}}</td>
+                    <td>{{i.location}}</td>
+                    <td>
+                        <img src="{{ i.id_proof.url }}" 
+                            class="doc-thumb"
+                            onclick="window.open('{{ i.id_proof.url }}', '_blank')">
+                    </td>
+
+                    <td>
+                        <img src="{{ i.license_document.url }}" 
+                            class="doc-thumb"
+                            onclick="window.open('{{ i.license_document.url }}', '_blank')">
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<br><br><br><br>
+<link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>Rejected Hospitals</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Hospital Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Location</th>
+                    <th>ID Proof</th>
+                    <th>License</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in rejected_hsptl %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.first_name}}</td>
+                    <td>{{i.user.email}}</td>
+                    <td>{{i.phone_number}}</td>
+                    <td>{{i.address}}</td>
+                    <td>{{i.location}}</td>
+                    <td>
+                        <img src="{{ i.id_proof.url }}" 
+                            class="doc-thumb"
+                            onclick="window.open('{{ i.id_proof.url }}', '_blank')">
+                    </td>
+
+                    <td>
+                        <img src="{{ i.license_document.url }}" 
+                            class="doc-thumb"
+                            onclick="window.open('{{ i.license_document.url }}', '_blank')">
+                    </td>
+
+
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

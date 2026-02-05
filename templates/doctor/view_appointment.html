@@ -1,0 +1,170 @@
+{% extends "doctor/base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+.custom-container { padding: 20px; }
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.custom-table th, .custom-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.custom-table th {
+    background: #f4f6f9;
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 12px;
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+.status-booked { background: #0d6efd; }
+.status-visited { background: #198754; }
+.status-reconsult { background: #ff9800; }
+
+.action-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-visited { background: #0d6efd; }
+.btn-reconsult { background: #ff9800; }
+
+.view-link {
+    font-size: 13px;
+    color: #0d6efd;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 25px;
+    width: 400px;
+    border-radius: 10px;
+}
+
+.modal-content label {
+    font-weight: 600;
+    display: block;
+    margin-top: 10px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+}
+</style>
+
+<div class="custom-container">
+    <h2>View Appointments</h2>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Sl No</th>
+                <th>Patient</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in Appointments %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.user.user.first_name }}</td>
+                <td>{{ i.user.user.email }}</td>
+                <td>{{ i.phone_number }}</td>
+                <td>{{ i.date }}</td>
+
+                <td>
+                    {% if i.status == 'booked' %}
+                        <span class="status-badge status-booked">Booked</span><br>
+                        <a href="{% url 'visited_appointment' %}?id={{ i.id }}">
+                            <button class="action-btn btn-visited">Visited</button>
+                        </a>
+
+                    {% elif i.status == 'visited' %}
+                        <span class="status-badge status-visited">Visited</span><br>
+                        <button class="action-btn btn-reconsult"
+                                onclick="openReconsult('{{ i.id }}')">
+                            Re-Consult
+                        </button>
+
+                    {% elif i.status == 'reconsult' %}
+                        <span class="status-badge status-reconsult">Re-Consult</span><br>
+                        <a href="{% url 'reconsult_details' i.id %}" class="view-link"><b> View Details</b>
+                           
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- RECONSULT MODAL -->
+<div id="reconsultModal" class="modal">
+    <div class="modal-content">
+        <h3>Re-Consultation</h3>
+
+        <form method="post" action="{% url 'reconsult_submit' %}">
+            {% csrf_token %}
+            <input type="hidden" name="appointment_id" id="appointment_id">
+
+            <label>Re-Consult Date</label>
+            <input type="date" name="date" required>
+
+            <label>Note</label>
+            <textarea name="note" rows="4" required></textarea>
+
+            <br><br>
+            <button type="submit" class="action-btn btn-visited">Save</button>
+            <button type="button" onclick="closeModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openReconsult(id) {
+    document.getElementById("appointment_id").value = id;
+    document.getElementById("reconsultModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("reconsultModal").style.display = "none";
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/form.css' %}">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <!-- Header -->
+        <div class="auth-header">
+            <h4>Add Feedback</h4>
+        </div>
+
+        <form method="POST" action="#">
+            {% csrf_token %}
+            <input type="hidden" name="appointment_id" value="{{ appointment_id }}">
+            <!-- Title -->
+            <div class="form-floating mb-3">
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    id="title"
+                    placeholder="title"
+                    required
+                >
+                <label for="title">Title</label>
+            </div>
+
+
+            <!-- Feedback -->
+            <div class="form-floating mb-3">
+                <textarea
+                    name="feedback"
+                    class="form-control"
+                    id="feedback"
+                    placeholder="Feedback"
+                    style="height: 80px"
+                    required
+                ></textarea>
+                <label for="feedback">Feedback</label>
+            </div>
+
+           
+
+            <!-- Signup Button -->
+            <button type="submit" class="btn btn-success w-100">
+                Submit Feedback
+            </button>
+
+        </form>
+
+
+    </div>
+</div>
+
+ <link rel="stylesheet" href="{% static 'assets/css/table.css' %}">
+
+<div class="custom-container">
+
+    <div class="page-header">
+        <h2>Feedback History</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Name</th>
+                    <th>Doctor Details</th>
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Feedback</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    {% for i in feedback %}
+                    <td>{{forloop.counter}}</td>
+                    <td class="bold">{{i.user.user.first_name}}</td>
+                    <td>
+                        {{i.appointment.doctor.user.first_name}}
+                        <br>
+                        {{i.appointment.doctor.specialization}}<br>
+                        {{i.appointment.doctor.hospital.user.first_name}}
+                    </td>
+                    <td>{{i.created_at}}</td>
+                    <td>{{i.title}}</td>
+                    <td>{{i.feedback_text}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<br><br><br><br>
+
+{% endblock content %}

@@ -1,0 +1,130 @@
+{% extends "hospital/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/form.css' %}">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h4>Edit Doctor</h4>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Full Name -->
+            <div class="form-floating mb-3">
+                <input type="text" name="fullname" class="form-control"
+                       id="fullname" required
+                       value="{{ doctor.user.first_name }}">
+                <label for="fullname">Doctor Name</label>
+            </div>
+
+            <!-- Email -->
+            <div class="form-floating mb-3">
+                <input type="email" name="email" class="form-control"
+                       id="email" required
+                       value="{{ doctor.user.email }}">
+                <label for="email">Email</label>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-floating mb-3">
+                <input type="text" name="phone" class="form-control"
+                       id="phone" required
+                       value="{{ doctor.phone_number }}">
+                <label for="phone">Phone Number</label>
+            </div>
+
+            <!-- Address -->
+            <div class="form-floating mb-3">
+                <textarea name="address" class="form-control"
+                          id="address" style="height:80px" required>{{ doctor.address }}</textarea>
+                <label for="address">Address</label>
+            </div>
+
+            <!-- Specialization -->
+            <div class="form-floating mb-3">
+                <input type="text" name="specialization" class="form-control"
+                       id="specialization" required
+                       value="{{ doctor.specialization }}">
+                <label for="specialization">Specialization</label>
+            </div>
+
+            <!-- Image -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Doctor Image</label>
+                <input type="file" name="image" class="form-control">
+                {% if doctor.image %}
+                    <img src="{{ doctor.image.url }}" width="100"
+                         class="mt-2 rounded">
+                {% endif %}
+            </div>
+
+            <!-- Availability -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Availability</label><br>
+
+                {% for day in days %}
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="availability"
+                               id="{{ day }}"
+                               value="{{ day }}"
+                               {% if day in doctor.availability %}checked{% endif %}>
+                        <label class="form-check-label" for="{{ day }}">
+                            {{ day|title }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if doctor.available_time %}
+            <!-- Available Time -->
+            <div class="form-floating mb-3">
+                <input type="text" name="available_time"
+                       class="form-control"
+                       id="available_time" required
+                       value="{{ doctor.available_time }}">
+                <label for="available_time">Available Time</label>
+            </div>
+            {% else %}
+            <div class="form-floating mb-3">
+                <input type="text" name="available_time"
+                       class="form-control"
+                       id="available_time" required
+                <label for="available_time">Available Time</label>
+            </div>
+            {% endif %}
+            <!-- Total Slots -->
+            <div class="form-floating mb-3">
+                <input type="number" name="slot"
+                       class="form-control"
+                       id="slot" required
+                       value="{{ doctor.total_slots }}">
+                <label for="slot">Total Slots</label>
+            </div>
+
+            <!--consultation fee-->
+            <div class="form-floating mb-3">
+                <input type="number" name="fee"
+                       class="form-control"
+                       id="fee" required
+                       value="{{ doctor.consultation_fee }}">
+                <label for="consultation_fee">Consultation Fee</label>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                Update Doctor
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock content %}

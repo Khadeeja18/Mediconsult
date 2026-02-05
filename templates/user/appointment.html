@@ -1,0 +1,137 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'assets/css/form.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+    .info-box {
+        background: #f8f9fa;
+        border-radius: 14px;
+        padding: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .info-box p {
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h4>Make an Appointment</h4>
+        </div>
+
+        <!-- DATE SELECTION (GET) -->
+        <form method="GET" class="mb-3">
+            <input type="hidden" name="id" value="{{ doctor.id }}">
+            <label class="fw-bold mb-1">Select Appointment Date</label>
+            <input type="text"
+                   id="appointment_date"
+                   name="date"
+                   class="form-control"
+                   value="{{ selected_date|date:'Y-m-d' }}"
+                   placeholder="Select date">
+        </form>
+
+        <!-- DOCTOR INFO -->
+        <div class="info-box">
+            <h6 class="fw-bold mb-2">Dr. {{ doctor.user.first_name }}</h6>
+            <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+            <p><strong>Consultation Fee:</strong> ₹{{ doctor.consultation_fee }}</p>
+            <p>
+                <strong>Remaining Slots:</strong>
+                <span class="{% if remaining_slots > 0 %}text-success{% else %}text-danger{% endif %}">
+                    {{ remaining_slots }}
+                </span>
+            </p>
+        </div>
+
+        <!-- APPOINTMENT FORM (POST) -->
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+            <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+
+            <div class="form-floating mb-3">
+                <input type="text" name="fullname" class="form-control" required
+                       value="{{ user.user.first_name }}">
+                <label>Full Name</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="email" name="email" class="form-control" required
+                       value="{{ user.user.email }}">
+                <label>Email</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" name="phone" class="form-control" required
+                       value="{{ user.phone_number }}">
+                <label>Phone Number</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <textarea name="address" class="form-control" style="height: 80px" required>
+{{ user.address }}</textarea>
+                <label>Address</label>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success w-100"
+                    {% if remaining_slots <= 0 %}disabled{% endif %}>
+                Make Appointment
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    const availabilityStr = "{{ availability|default:'' }}";
+
+    const dayMap = {
+        "Sunday": 0,
+        "Monday": 1,
+        "Tuesday": 2,
+        "Wednesday": 3,
+        "Thursday": 4,
+        "Friday": 5,
+        "Saturday": 6
+    };
+
+    let allowedDays = [];
+
+    if (availabilityStr) {
+        availabilityStr.split(",").forEach(day => {
+            if (dayMap[day.trim()] !== undefined) {
+                allowedDays.push(dayMap[day.trim()]);
+            }
+        });
+    }
+
+    flatpickr("#appointment_date", {
+        minDate: "today",
+        dateFormat: "Y-m-d",
+        defaultDate: "{{ selected_date|date:'Y-m-d' }}",
+        disableMobile: true,
+        disable: [
+            function(date) {
+                return !allowedDays.includes(date.getDay());
+            }
+        ],
+        onChange: function(selectedDates, dateStr) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("date", dateStr);
+            window.location.href = url.toString();
+        }
+    });
+</script>
+
+{% endblock %}
